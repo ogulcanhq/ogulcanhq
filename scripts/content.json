@@ -1,0 +1,143 @@
+{
+  "hero": {
+    "eyebrow": "SOFTWARE DEVELOPER & PRODUCT BUILDER",
+    "name": "Oğulcan Yılmaz",
+    "tagline": "From ideas to products, through code.",
+    "supporting": [
+      "Native Applications",
+      "Full-Stack Development",
+      "Open Source"
+    ]
+  },
+  "sections": {
+    "open-source": [
+      {
+        "id": "hushbar",
+        "name": "Hushbar",
+        "url": "https://github.com/ogulcanhq/hushbar",
+        "description": "Per-app volume control for macOS, right from the menu bar.",
+        "meta": [
+          "Swift",
+          "Core Audio",
+          "MIT"
+        ],
+        "icon": {
+          "type": "png",
+          "file": "assets/icons/hushbar.png"
+        }
+      },
+      {
+        "id": "cubby",
+        "name": "Cubby",
+        "url": "https://github.com/ogulcanhq/cubby",
+        "description": "A lightweight macOS utility for organizing menu bar icons, including those hidden behind the notch.",
+        "meta": [
+          "Swift",
+          "SwiftUI",
+          "AppKit",
+          "MIT"
+        ],
+        "icon": {
+          "type": "png",
+          "file": "assets/icons/cubby.png"
+        }
+      },
+      {
+        "id": "tessera",
+        "name": "Tessera",
+        "url": "https://github.com/ogulcanhq/tessera",
+        "description": "A collection of reusable, accessible SwiftUI components built with native APIs.",
+        "meta": [
+          "Swift",
+          "SwiftUI",
+          "iOS",
+          "Pre-release",
+          "MIT"
+        ],
+        "icon": {
+          "type": "tessera"
+        }
+      }
+    ],
+    "building": [
+      {
+        "id": "orvesso",
+        "name": "Orvesso",
+        "status": "In Development",
+        "description": "An AI-powered digital wardrobe and personal styling platform that helps users discover, organize, and plan outfits.",
+        "meta": [
+          "Independent Product"
+        ],
+        "icon": {
+          "type": "monogram",
+          "letter": "O"
+        }
+      }
+    ]
+  },
+  "stack": [
+    {
+      "label": "Native Development",
+      "items": [
+        "Swift",
+        "SwiftUI",
+        "AppKit",
+        "Core Audio"
+      ]
+    },
+    {
+      "label": "Web Development",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "HTML",
+        "CSS",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "label": "Backend & Data",
+      "items": [
+        "C#",
+        ".NET",
+        "ASP.NET Core",
+        "Python",
+        "Node.js",
+        "SQL",
+        "PostgreSQL",
+        "SQL Server",
+        "Supabase",
+        "Dapper"
+      ]
+    },
+    {
+      "label": "Development Tools & Infrastructure",
+      "items": [
+        "Git",
+        "GitHub",
+        "Docker",
+        "Xcode",
+        "GitHub Actions",
+        "Vercel"
+      ]
+    },
+    {
+      "label": "Game Development",
+      "items": [
+        "Unity",
+        "Blender"
+      ]
+    },
+    {
+      "label": "AI & Integrations",
+      "items": [
+        "LLM APIs",
+        "Generative AI",
+        "MCP",
+        "AI Agent Development"
+      ]
+    }
+  ]
+}
