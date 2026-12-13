@@ -5,7 +5,6 @@ Usage:   python3 scripts/generate.py
 Needs:   Python 3.9+ and fontTools  (pip install fonttools)
 
 Reads scripts/content.json and writes:
-  assets/hero/hero-{dark,light}.svg      the hero
   assets/cards/<id>-{dark,light}.svg     each card's header (icon + name)
   assets/spacer.svg                      transparent 1x1 used to size tables
   README.md                              only the blocks between
@@ -58,9 +57,6 @@ THEMES = {
 
 # Images are drawn at 2x; sizes below are in on-screen pixels.
 S = 2
-# The hero is drawn 460px wide. GitHub's narrowest README column (a 375px
-# phone) is 293px, so it never shrinks below 0.64x and the tagline stays ~12px.
-HERO_W = 460
 # Card headers must fit the narrowest table cell (293 - 2 * 13 padding - 2
 # border = 265px) so they are never scaled down.
 HEADER_MAX_W = 265
@@ -172,43 +168,6 @@ def svg(w, h, title, body):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" '
             f'viewBox="0 0 {w * S} {h * S}" role="img" aria-labelledby="t" fill="none">\n'
             f'<title id="t">{escape(title)}</title>\n{body}\n</svg>\n')
-
-
-# --------------------------------------------------------------------------
-# Hero
-# --------------------------------------------------------------------------
-def hero(hc, t):
-    w = HERO_W * S
-    parts = []
-    # (font, size px, tracking px, baseline px)
-    eyebrow = ("medium", 15, 1.0, 15)
-    name = ("semibold", 54, -1.4, 72)
-    tagline = ("regular", 19.5, -0.1, 106)
-    rule_y = 128
-    support = ("regular", 15.5, 0, 155)
-    height = 163
-
-    def put(content, spec, colour, x=0):
-        font, size, tracking, baseline = spec
-        d, adv = text(content, x * S, baseline * S, size * S, font, colour, tracking * S)
-        parts.append(d)
-        return adv / S
-
-    widths = [put(hc["eyebrow"], eyebrow, t["accent"]),
-              put(hc["name"], name, t["text"]),
-              put(hc["tagline"], tagline, t["secondary"])]
-    parts.append(f'<path d="M0 {rule_y * S}H{w}" stroke="{t["border"]}" stroke-width="{S}"/>')
-    x = 0.0
-    for i, item in enumerate(hc["supporting"]):
-        if i:
-            x += put("  /  ", (support[0], support[1], 0, support[3]), t["tertiary"], x)
-        x += put(item, support, t["secondary"], x)
-    widths.append(x)
-    if max(widths) > HERO_W:
-        sys.exit(f"Hero text is {max(widths):.0f}px wide; the hero is {HERO_W}px. Shorten the copy.")
-    title = (f'{hc["name"]}, {hc["eyebrow"].title()}. {hc["tagline"]} '
-             f'{" / ".join(hc["supporting"])}.')
-    return svg(HERO_W, height, title, "\n".join(parts))
 
 
 # --------------------------------------------------------------------------
@@ -335,7 +294,6 @@ def main():
     content = json.loads((ROOT / "scripts" / "content.json").read_text(encoding="utf-8"))
     files, widths = {}, {}
     for theme, t in THEMES.items():
-        files[f"assets/hero/hero-{theme}.svg"] = hero(content["hero"], t)
         for cards in content["sections"].values():
             for c in cards:
                 files[f"assets/cards/{c['id']}-{theme}.svg"], widths[c["id"]] = header(c, t)

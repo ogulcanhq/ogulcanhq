@@ -1,14 +1,4 @@
 {
-  "hero": {
-    "eyebrow": "SOFTWARE DEVELOPER & PRODUCT BUILDER",
-    "name": "Oğulcan Yılmaz",
-    "tagline": "From ideas to products, through code.",
-    "supporting": [
-      "Native Applications",
-      "Full-Stack Development",
-      "Open Source"
-    ]
-  },
   "sections": {
     "open-source": [
       {

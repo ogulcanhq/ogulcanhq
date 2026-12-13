@@ -1,16 +1,3 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero-dark.svg">
-  <img src="assets/hero/hero-light.svg" width="460" alt="Oğulcan Yılmaz, Software Developer and Product Builder. From ideas to products, through code. Native Applications / Full-Stack Development / Open Source.">
-</picture>
-
-## About
-
-I'm a Computer Engineering student and software developer who enjoys building things from scratch.
-
-My projects range from native macOS and iOS applications to full-stack software, open-source tools, and independent digital products.
-
-I'm particularly interested in how engineering, design, and emerging technologies can come together to create better software.
-
 ## Open Source
 
 <!-- generated:open-source -->
